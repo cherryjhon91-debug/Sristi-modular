@@ -11,7 +11,11 @@ const next = [
   { src: "/images/conference-3.jpg", line: "Tables shaped to the room and the people in it." },
 ];
 
-/** Pinned opening: as you scroll, new rooms slide down over the first like partition panels. */
+/**
+ * Opening that stays put while you scroll and new rooms slide down over the first like partition panels.
+ * Held with CSS "sticky" (.hero-run), not ScrollTrigger's pin: pinning moves the section in the page,
+ * which makes the browser play the opening a second time.
+ */
 export default function HeroCinema() {
   const ref = useRef<HTMLDivElement>(null);
   // The later rooms wait until the first one has loaded.
@@ -27,10 +31,13 @@ export default function HeroCinema() {
     const mm = gsap.matchMedia();
     mm.add(MOTION, () => {
       const scenes = gsap.utils.toArray<HTMLElement>(".scene-next", ref.current);
+      // Park every panel above the screen first: a staggered fromTo only places its first panel.
+      gsap.set(gsap.utils.toArray(".scene-next .slice", ref.current), { yPercent: -101 });
+      gsap.set(gsap.utils.toArray(".scene-next .slice-in", ref.current), { yPercent: 62 });
       gsap.set(scenes, { autoAlpha: 1 });
       const tl = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: ".hero-stage", start: "top top", end: () => `+=${window.innerHeight * (window.innerWidth < 960 ? 1.7 : 2.6)}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true },
       });
       tl.fromTo(".hero-scale", { scale: 1 }, { scale: 1.1, duration: 1 }, 0)
         .to(".hero-copy", { yPercent: -28, autoAlpha: 0, duration: 0.5 }, 0.12);
@@ -48,8 +55,8 @@ export default function HeroCinema() {
   }, { scope: ref });
 
   return (
-    <section ref={ref} className="on-dark text-white" aria-label="Introduction">
-      <div className="hero-stage relative h-svh min-h-[34rem] overflow-hidden bg-ink">
+    <section ref={ref} className="hero-run on-dark text-white" aria-label="Introduction">
+      <div className="hero-stage sticky top-0 h-svh min-h-[34rem] overflow-hidden bg-ink">
         <div className="hero-first scene">
           <div className="hero-scale absolute inset-0">
             <div className="hero-zoom absolute inset-0">
