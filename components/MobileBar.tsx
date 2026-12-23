@@ -19,7 +19,7 @@ export default function MobileBar() {
   }, [pathname]);
 
   // The contact page already has all three, and the bar would sit over the keyboard.
-  if (pathname === "/contact") return null;
+  if (pathname.replace(/\/$/, "") === "/contact") return null;
   const slug = pathname.startsWith("/products/") ? pathname.split("/")[2] : "";
   const product = getProduct(slug);
   const item = "flex min-h-[3.75rem] items-center justify-center gap-2 pt-0.5 font-medium active:bg-slate";
