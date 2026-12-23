@@ -11,7 +11,7 @@ export default function Hang({ as: Tag = "h2", lines, className = "display-lg", 
   const words = lines.map((l) => l.split(" "));
   const before = words.map((_, i) => words.slice(0, i).reduce((n, w) => n + w.length, 0));
   return (
-    <Tag ref={ref} data-play={intro ? "" : undefined} className={`hang ${className}`}>
+    <Tag ref={ref} data-play={intro ? "" : undefined} className={`hang ${intro ? "is-intro" : ""} ${className}`}>
       {words.map((line, i) => (
         <span key={i} className="hang-line">
           {line.map((w, j) => (

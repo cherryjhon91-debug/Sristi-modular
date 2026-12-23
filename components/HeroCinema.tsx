@@ -56,7 +56,6 @@ export default function HeroCinema() {
               <Image src="/images/hero.jpg" alt="Reception lobby with vertical walnut slats, a stone counter and pale marble walls" fill preload fetchPriority="high" sizes="(max-aspect-ratio: 3/2) 80vh, 100vw" className="object-cover object-[62%_50%]" />
             </div>
           </div>
-          {[0, 1, 2, 3, 4].map((i) => <span key={i} aria-hidden="true" className="hero-shut absolute inset-y-0 bg-ink" style={{ left: `${i * 20}%`, width: "calc(20% + 1px)", animationDelay: `${i * 45}ms` }} />)}
           <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(27_42_53/.55),rgb(27_42_53/.12)_28%,rgb(27_42_53/.2)_45%,rgb(27_42_53/.88))]" />
         </div>
 

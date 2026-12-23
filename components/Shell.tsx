@@ -61,6 +61,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       e.preventDefault();
       if (covered.current) return;
       covered.current = true;
+      document.documentElement.style.setProperty("--open", "0s");
       const el = cover.current!;
       const panels = el.querySelectorAll(".cover-panel");
       const href = url.pathname + url.search + url.hash;

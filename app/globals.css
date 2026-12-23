@@ -14,7 +14,8 @@
   --spacing-gutter: clamp(1.25rem, 4vw, 4.5rem);
 }
 
-:root { --bg: var(--color-paper); }
+/* --open: when the logo opening lifts. Shell sets it to 0 once visitors move between pages. */
+:root { --bg: var(--color-paper); --open: 1.45s; }
 
 @layer base {
   html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
@@ -85,12 +86,23 @@
   /* Panels that slide over the page between visits to different pages. */
   .cover { visibility: hidden; }
 
+  /* Logo opening: the rail draws, the logo drops from it, then the panels lift. */
+  .opening { animation: opening-end 0s calc(var(--open) + 0.95s) forwards; }
+  .opening-rail { transform-origin: left; animation: bar-in 0.55s 0.05s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .opening-logo { animation: opening-drop 0.65s 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .opening-mark { animation: opening-mark 0.2s calc(var(--open) - 0.1s) forwards; }
+  .opening-panel { animation: opening-lift 0.75s cubic-bezier(0.76, 0, 0.18, 1) forwards; }
+  @keyframes opening-drop { from { transform: translateY(-140%); } }
+  @keyframes opening-end { to { visibility: hidden; } }
+  @keyframes opening-mark { to { opacity: 0; } }
+  @keyframes opening-lift { to { transform: translateY(-101%); } }
+
   /* Openings run in CSS so they start with the first paint, not after the scripts. */
-  .hang[data-play] .hang-bar { animation: bar-in 0.55s calc(0.1s + var(--i) * 0.05s) cubic-bezier(0.65, 0, 0.35, 1) backwards; }
-  .hang[data-play] .hang-text { animation: drop-in 0.65s calc(0.3s + var(--i) * 0.05s) cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-  .hero-shut { transform: translateY(-101%); animation: shut-open 0.7s cubic-bezier(0.76, 0, 0.18, 1) backwards; }
-  .hero-zoom { animation: zoom-out 1.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-  .hero-sub, .hero-cta { animation: wipe-in 0.6s 0.55s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .hang[data-play] .hang-bar { animation: bar-in 0.55s calc(var(--wait, 0s) + 0.1s + var(--i) * 0.05s) cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .hang[data-play] .hang-text { animation: drop-in 0.65s calc(var(--wait, 0s) + 0.3s + var(--i) * 0.05s) cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .hang.is-intro { --wait: calc(var(--open) * 1.15); }
+  .hero-zoom { animation: zoom-out 1.8s var(--open) cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .hero-sub, .hero-cta { animation: wipe-in 0.6s calc(var(--open) * 1.15 + 0.55s) cubic-bezier(0.65, 0, 0.35, 1) backwards; }
   .hang[data-wait] .hang-bar { transform: scaleX(0); }
   .hang[data-wait] .hang-text { transform: translateY(-115%); }
   .photo[data-wait] .photo-strip { scale: 1 1; }
@@ -98,7 +110,6 @@
   .photo[data-play] .photo-strip { animation: strip-open 0.7s cubic-bezier(0.76, 0, 0.18, 1) backwards; }
   @keyframes bar-in { from { transform: scaleX(0); } }
   @keyframes drop-in { from { transform: translateY(-115%); } }
-  @keyframes shut-open { from { transform: none; } }
   @keyframes zoom-out { from { transform: scale(1.14); } }
   @keyframes wipe-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes strip-open { from { scale: 1 1; } }
@@ -106,6 +117,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
-  .cover { display: none; }
+  .cover, .opening { display: none; }
   *, *::before, *::after { animation: none !important; }
 }

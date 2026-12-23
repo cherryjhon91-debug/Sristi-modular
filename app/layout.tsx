@@ -4,6 +4,7 @@ import Shell from "@/components/Shell";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
+import Opening from "@/components/Opening";
 import Cursor from "@/components/Cursor";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" className={anek.variable}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <Opening />
         <Shell>
           <Header />
           <main id="main" tabIndex={-1} className="outline-none">{children}</main>

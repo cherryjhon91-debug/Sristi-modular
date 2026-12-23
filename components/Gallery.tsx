@@ -30,7 +30,8 @@ export default function Gallery() {
     changed.current = true;
     const apply = () => {
       setType(t);
-      window.history.replaceState(null, "", t ? `/projects?type=${t}` : "/projects");
+      // Keeps whatever folder the site is served from, such as on GitHub Pages.
+      window.history.replaceState(null, "", window.location.pathname + (t ? `?type=${t}` : ""));
     };
     if (!window.matchMedia(MOTION).matches) return apply();
     gsap.to(grid.current, { autoAlpha: 0, duration: 0.15, ease: "none", overwrite: true, onComplete: apply });
