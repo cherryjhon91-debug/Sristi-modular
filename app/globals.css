@@ -80,6 +80,8 @@
   .slice { position: absolute; inset-block: 0; overflow: hidden; }
   .slice-in { position: absolute; inset-block: 0; will-change: transform; }
 
+  /* Extra height is how long the opening stays on screen while its rooms change. */
+  @media (prefers-reduced-motion: no-preference) { .hero-run { height: 270svh; } @media (min-width: 60rem) { .hero-run { height: 360svh; } } }
   .scene { position: absolute; inset: 0; }
   .scene-next { visibility: hidden; }
 
